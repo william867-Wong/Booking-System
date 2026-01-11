@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { 
   Calendar, 
   Users, 
@@ -24,7 +24,9 @@ import {
 import { 
   INITIAL_SERVICES, 
   INITIAL_STAFF, 
-  DEFAULT_TEMPLATES 
+  DEFAULT_TEMPLATES,
+  INITIAL_CUSTOMERS,
+  WEBHOOK_URL
 } from './constants';
 import Dashboard from './views/Dashboard';
 import Appointments from './views/Appointments';
@@ -35,7 +37,7 @@ import AppointmentModal from './components/AppointmentModal';
 const App: React.FC = () => {
   const [activeView, setActiveView] = useState<View>('dashboard');
   const [appointments, setAppointments] = useState<Appointment[]>([]);
-  const [customers, setCustomers] = useState<Customer[]>([]);
+  const [customers, setCustomers] = useState<Customer[]>(INITIAL_CUSTOMERS);
   const [services] = useState<Service[]>(INITIAL_SERVICES);
   const [staff] = useState<Staff[]>(INITIAL_STAFF);
   const [templates] = useState<MessageTemplate[]>(DEFAULT_TEMPLATES);
@@ -56,15 +58,54 @@ const App: React.FC = () => {
     localStorage.setItem('glambook_customers', JSON.stringify(customers));
   }, [appointments, customers]);
 
+  const syncToGoogleSheets = useCallback(async (app: Appointment) => {
+    const customer = customers.find(c => c.id === app.customerId);
+    const service = services.find(s => s.id === app.serviceId);
+    const stylist = staff.find(st => st.id === app.staffId);
+
+    const payload = {
+      action: 'sync_appointment',
+      id: app.id,
+      customerName: customer?.name || 'Unknown',
+      customerPhone: customer?.phone || 'Unknown',
+      serviceName: service?.name || 'Unknown',
+      staffName: stylist?.name || 'Unknown',
+      date: app.date,
+      time: app.time,
+      status: app.status,
+      notes: app.notes || '',
+      price: service?.price || 0,
+      timestamp: new Date().toISOString()
+    };
+
+    try {
+      // Using 'no-cors' mode is common for Google Apps Script redirects if the script doesn't handle CORS perfectly
+      // but standard POST with JSON is generally preferred if supported.
+      await fetch(WEBHOOK_URL, {
+        method: 'POST',
+        mode: 'no-cors', // Helps bypass CORS issues with Google Script redirects
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(payload),
+      });
+      console.log('Successfully synced to Google Sheets');
+    } catch (error) {
+      console.error('Failed to sync with Google Sheets:', error);
+    }
+  }, [customers, services, staff]);
+
   const handleAddAppointment = (newApp: Appointment) => {
     setAppointments(prev => [...prev, newApp]);
     setIsModalOpen(false);
+    syncToGoogleSheets(newApp);
   };
 
   const handleUpdateAppointment = (updatedApp: Appointment) => {
     setAppointments(prev => prev.map(app => app.id === updatedApp.id ? updatedApp : app));
     setSelectedAppointment(undefined);
     setIsModalOpen(false);
+    syncToGoogleSheets(updatedApp);
   };
 
   const handleDeleteAppointment = (id: string) => {
@@ -84,7 +125,10 @@ const App: React.FC = () => {
             customers={customers} 
             services={services} 
             staff={staff}
-            onUpdateStatus={(id, status) => handleUpdateAppointment({...appointments.find(a => a.id === id)!, status})}
+            onUpdateStatus={(id, status) => {
+              const app = appointments.find(a => a.id === id);
+              if (app) handleUpdateAppointment({...app, status});
+            }}
           />
         );
       case 'appointments':
@@ -99,7 +143,10 @@ const App: React.FC = () => {
               setIsModalOpen(true);
             }}
             onDelete={handleDeleteAppointment}
-            onUpdateStatus={(id, status) => handleUpdateAppointment({...appointments.find(a => a.id === id)!, status})}
+            onUpdateStatus={(id, status) => {
+              const app = appointments.find(a => a.id === id);
+              if (app) handleUpdateAppointment({...app, status});
+            }}
           />
         );
       case 'customers':

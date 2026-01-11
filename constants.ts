@@ -1,5 +1,5 @@
 
-import { Service, Staff, MessageTemplate } from './types';
+import { Service, Staff, MessageTemplate, Customer } from './types';
 
 export const INITIAL_SERVICES: Service[] = [
   { id: '1', name: 'Haircut & Styling', duration: 45, price: 50 },
@@ -15,6 +15,10 @@ export const INITIAL_STAFF: Staff[] = [
   { id: '2', name: 'James Wilson', specialty: 'Color Expert' },
   { id: '3', name: 'Sarah Chen', specialty: 'Esthetician' },
   { id: '4', name: 'Marco Silva', specialty: 'Massage Therapist' },
+];
+
+export const INITIAL_CUSTOMERS: Customer[] = [
+  { id: 'c1', name: 'Sample Customer', phone: '+60122352488' }
 ];
 
 export const DEFAULT_TEMPLATES: MessageTemplate[] = [
@@ -55,5 +59,7 @@ We can't wait to see you! If you can't make it, please let us know at least 24 h
 export const SALON_INFO = {
   name: 'Glamour Haven',
   address: '123 Beauty Lane, Suite 100, West Hollywood, CA',
-  phone: '+1234567890'
+  phone: '+60122352488'
 };
+
+export const WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycby5jslcEGp8Vp7Nb_u2mXfjjMMggKluNNx_WnFLoshgTN8i_c5gix-4TFhmemTGBrnqEg/exec';
