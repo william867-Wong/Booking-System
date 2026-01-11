@@ -47,8 +47,8 @@ const Dashboard: React.FC<DashboardProps> = ({
           <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight flex items-center gap-3">
             Today's Overview
             {lastSynced && (
-              <span className="flex items-center gap-1 text-[10px] bg-emerald-50 text-emerald-600 px-2 py-0.5 rounded-full font-bold uppercase tracking-wider border border-emerald-100">
-                <ShieldCheck size={12} />
+              <span className="flex items-center gap-1.5 text-[10px] bg-emerald-50 text-emerald-600 px-3 py-1 rounded-full font-bold uppercase tracking-widest border border-emerald-100 shadow-sm animate-in fade-in zoom-in">
+                <ShieldCheck size={14} />
                 Synced {lastSynced}
               </span>
             )}
@@ -61,7 +61,7 @@ const Dashboard: React.FC<DashboardProps> = ({
             href={SPREADSHEET_URL} 
             target="_blank" 
             rel="noopener noreferrer"
-            className="flex items-center gap-2 px-4 py-2.5 bg-white text-slate-700 font-bold text-sm rounded-xl border border-slate-200 hover:bg-slate-50 hover:border-slate-300 transition-all shadow-sm"
+            className="flex items-center gap-2 px-5 py-3 bg-white text-slate-700 font-bold text-sm rounded-2xl border border-slate-200 hover:bg-slate-50 hover:border-slate-300 transition-all shadow-sm active:scale-95"
           >
             <ExternalLink size={18} className="text-emerald-600" />
             Live Google Sheet
@@ -69,10 +69,10 @@ const Dashboard: React.FC<DashboardProps> = ({
           <button 
             onClick={onRefresh}
             disabled={isSyncing}
-            className="flex items-center gap-2 px-4 py-2.5 bg-slate-900 text-white font-bold text-sm rounded-xl hover:bg-slate-800 transition-all shadow-lg shadow-slate-200 disabled:opacity-50"
+            className={`flex items-center gap-2 px-5 py-3 bg-slate-900 text-white font-bold text-sm rounded-2xl transition-all shadow-lg active:scale-95 disabled:opacity-50 ${isSyncing ? 'shadow-rose-100 ring-4 ring-rose-50' : 'shadow-slate-200 hover:bg-slate-800'}`}
           >
             <RefreshCw size={18} className={isSyncing ? 'animate-spin' : ''} />
-            {isSyncing ? 'Refreshing...' : 'Sync Data'}
+            {isSyncing ? 'Syncing...' : 'Sync Data'}
           </button>
         </div>
       </header>
@@ -84,19 +84,22 @@ const Dashboard: React.FC<DashboardProps> = ({
         <StatCard label="Est. Revenue" value={formatCurrency(stats.revenue)} icon={<Clock className="text-blue-500" />} />
       </div>
 
-      <section className="bg-white rounded-[32px] p-6 shadow-sm border border-slate-100 overflow-hidden relative">
-        <div className="flex items-center justify-between mb-8">
+      <section className="bg-white rounded-[40px] p-8 shadow-sm border border-slate-100 overflow-hidden relative">
+        <div className="flex items-center justify-between mb-10">
           <div>
-            <h2 className="text-xl font-bold text-slate-800">Today's Schedule</h2>
-            <p className="text-slate-400 text-xs mt-0.5 font-medium">Real-time view from your master booking sheet</p>
+            <h2 className="text-2xl font-black text-slate-900 tracking-tight">Today's Schedule</h2>
+            <p className="text-slate-400 text-sm mt-1 font-medium">Real-time team orchestration</p>
           </div>
-          <span className="bg-rose-50 text-rose-600 text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-full border border-rose-100">
+          <span className="bg-rose-50 text-rose-600 text-[10px] font-black uppercase tracking-[0.2em] px-4 py-2 rounded-full border border-rose-100">
             {todayApps.length} Bookings
           </span>
         </div>
 
         {todayApps.length > 0 ? (
-          <div className="space-y-5">
+          <div className="space-y-1 relative">
+            {/* Timeline Vertical Connector */}
+            <div className="absolute left-[33px] top-6 bottom-6 w-0.5 bg-slate-100 hidden md:block"></div>
+            
             {todayApps.map(app => {
               const customer = customers.find(c => c.id === app.customerId);
               const service = services.find(s => s.id === app.serviceId);
@@ -108,35 +111,34 @@ const Dashboard: React.FC<DashboardProps> = ({
               ) : '#';
 
               return (
-                <div key={app.id} className="group relative flex gap-6 p-5 rounded-3xl hover:bg-slate-50 transition-all border border-transparent hover:border-slate-100">
-                  <div className="flex flex-col items-center justify-start py-1 min-w-[60px]">
-                    <span className="text-lg font-black text-slate-900 tracking-tighter">{app.time}</span>
-                    <div className="w-1.5 h-1.5 bg-rose-500 rounded-full my-2 ring-4 ring-rose-50"></div>
-                    <div className="w-px h-full bg-slate-100"></div>
+                <div key={app.id} className="group relative flex flex-col md:flex-row gap-6 p-6 rounded-[32px] hover:bg-slate-50 transition-all border border-transparent hover:border-slate-100 animate-in fade-in slide-in-from-left-4 duration-500">
+                  <div className="flex flex-row md:flex-col items-center justify-center md:justify-start min-w-[68px] z-10">
+                    <span className="text-xl font-black text-slate-900 tracking-tighter bg-white px-2 rounded-lg">{app.time}</span>
+                    <div className="w-2.5 h-2.5 bg-rose-500 rounded-full my-3 ring-[6px] ring-white hidden md:block"></div>
                   </div>
                   
-                  <div className="flex-1">
-                    <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-3">
+                  <div className="flex-1 bg-white md:bg-transparent p-5 md:p-0 rounded-2xl border border-slate-100 md:border-0 shadow-sm md:shadow-none">
+                    <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-4">
                       <div>
-                        <h3 className="text-lg font-bold text-slate-900 group-hover:text-rose-600 transition-colors">
+                        <h3 className="text-xl font-black text-slate-900 group-hover:text-rose-600 transition-colors tracking-tight">
                           {customer?.name || 'Unknown'}
                         </h3>
-                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1">
+                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1.5">
                           <p className="text-sm font-bold text-slate-700">{service?.name}</p>
-                          <span className="w-1 h-1 bg-slate-300 rounded-full hidden sm:block"></span>
-                          <p className="text-sm text-slate-500 font-medium">with {therapist?.name}</p>
+                          <span className="w-1.5 h-1.5 bg-slate-200 rounded-full hidden sm:block"></span>
+                          <p className="text-sm text-slate-400 font-bold uppercase tracking-wider text-[10px]">with {therapist?.name}</p>
                         </div>
                       </div>
-                      <span className={`px-3 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-wider border self-start ${getStatusColor(app.status)}`}>
+                      <span className={`px-4 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-widest border self-start shadow-sm ${getStatusColor(app.status)}`}>
                         {app.status.replace('_', ' ')}
                       </span>
                     </div>
                     
-                    <div className="flex gap-2">
+                    <div className="flex gap-3">
                       {app.status === AppointmentStatus.PENDING && (
                         <button 
                           onClick={() => onUpdateStatus(app.id, AppointmentStatus.CONFIRMED)}
-                          className="text-[11px] font-bold px-4 py-2 bg-emerald-500 text-white rounded-xl hover:bg-emerald-600 transition-all shadow-lg shadow-emerald-50 active:scale-95"
+                          className="text-[11px] font-black uppercase tracking-widest px-6 py-2.5 bg-emerald-500 text-white rounded-xl hover:bg-emerald-600 transition-all shadow-lg shadow-emerald-50 active:scale-95"
                         >
                           Confirm
                         </button>
@@ -145,9 +147,9 @@ const Dashboard: React.FC<DashboardProps> = ({
                         href={waLink} 
                         target="_blank" 
                         rel="noopener noreferrer"
-                        className="text-[11px] font-bold px-4 py-2 bg-rose-50 text-rose-600 rounded-xl hover:bg-rose-100 transition-all flex items-center gap-2 active:scale-95 border border-rose-100"
+                        className="text-[11px] font-black uppercase tracking-widest px-6 py-2.5 bg-rose-500 text-white rounded-xl hover:bg-rose-600 transition-all flex items-center gap-2 active:scale-95 shadow-lg shadow-rose-100"
                       >
-                        <MessageCircle size={14} />
+                        <MessageCircle size={14} strokeWidth={3} />
                         WhatsApp
                       </a>
                     </div>
@@ -157,19 +159,19 @@ const Dashboard: React.FC<DashboardProps> = ({
             })}
           </div>
         ) : (
-          <div className="text-center py-24 space-y-4">
-            <div className="w-20 h-20 bg-slate-50 rounded-[28px] flex items-center justify-center mx-auto text-slate-200 border border-slate-100">
-              <CalendarIcon size={40} />
+          <div className="text-center py-28 space-y-5 bg-slate-50/50 rounded-[32px] border border-dashed border-slate-200">
+            <div className="w-24 h-24 bg-white rounded-[40px] flex items-center justify-center mx-auto text-slate-200 border border-slate-100 shadow-sm">
+              <CalendarIcon size={44} />
             </div>
             <div>
-              <p className="text-slate-900 font-bold">No appointments yet today</p>
-              <p className="text-slate-400 text-sm mt-1">Check your Google Sheet for upcoming bookings.</p>
+              <p className="text-slate-900 font-black text-lg">Your day is clear</p>
+              <p className="text-slate-400 text-sm mt-1 font-medium">Sync with Google Sheets to load latest bookings.</p>
             </div>
             <button 
               onClick={onRefresh}
-              className="px-6 py-2.5 bg-slate-900 text-white rounded-xl text-sm font-bold hover:bg-slate-800 transition-all"
+              className="px-8 py-3 bg-slate-900 text-white rounded-2xl text-xs font-black uppercase tracking-widest hover:bg-slate-800 transition-all shadow-xl shadow-slate-200 active:scale-95"
             >
-              Check for Updates
+              Refresh Data
             </button>
           </div>
         )}
@@ -179,15 +181,14 @@ const Dashboard: React.FC<DashboardProps> = ({
 };
 
 const StatCard: React.FC<{ label: string; value: string | number; icon: React.ReactNode }> = ({ label, value, icon }) => (
-  <div className="bg-white p-6 rounded-[32px] shadow-sm border border-slate-100 hover:shadow-xl hover:shadow-slate-100/50 transition-all group overflow-hidden relative">
-    <div className="w-12 h-12 bg-slate-50 rounded-2xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+  <div className="bg-white p-6 rounded-[32px] shadow-sm border border-slate-100 hover:shadow-2xl hover:shadow-slate-200/50 transition-all group overflow-hidden relative">
+    <div className="w-14 h-14 bg-slate-50 rounded-[22px] flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-white group-hover:shadow-lg transition-all duration-300">
       {icon}
     </div>
     <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">{label}</p>
-    <p className="text-2xl font-black text-slate-900 tracking-tight">{value}</p>
+    <p className="text-3xl font-black text-slate-900 tracking-tighter">{value}</p>
     
-    {/* Subtle design element */}
-    <div className="absolute -right-4 -bottom-4 w-16 h-16 bg-slate-50/50 rounded-full -z-10 group-hover:scale-150 transition-transform"></div>
+    <div className="absolute -right-4 -bottom-4 w-24 h-24 bg-slate-50/50 rounded-full -z-10 group-hover:scale-150 transition-transform duration-700"></div>
   </div>
 );
 

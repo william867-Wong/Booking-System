@@ -12,31 +12,38 @@ export const formatCurrency = (amount: number) => {
 /**
  * Normalizes a time string to HH:mm format (e.g., "10 AM", "10:00:00", "10" -> "10:00")
  */
-export const normalizeTime = (timeStr: string): string => {
+export const normalizeTime = (timeStr: any): string => {
   if (!timeStr) return "10:00";
   
-  // Clean string
-  const clean = timeStr.toString().trim().toLowerCase();
+  // Convert to string and clean
+  let clean = timeStr.toString().trim().toLowerCase();
   
-  // Handle AM/PM
+  // Handle empty or invalid
+  if (!clean) return "10:00";
+
+  // Handle AM/PM formats
   if (clean.includes('am') || clean.includes('pm')) {
     const isPm = clean.includes('pm');
-    const parts = clean.replace(/[ap]m/g, '').trim().split(':');
+    const timePart = clean.replace(/[ap]m/g, '').trim();
+    const parts = timePart.split(':');
     let hours = parseInt(parts[0], 10);
-    const mins = parts[1] || '00';
+    const mins = (parts[1] || '00').padStart(2, '0');
     
     if (isPm && hours < 12) hours += 12;
     if (!isPm && hours === 12) hours = 0;
     
-    return `${hours.toString().padStart(2, '0')}:${mins.padStart(2, '0')}`;
+    return `${hours.toString().padStart(2, '0')}:${mins.slice(0, 2)}`;
   }
   
-  // Handle "HH:mm:ss" or "HH:mm"
+  // Handle HH:mm or HH formats
   const parts = clean.split(':');
-  const hours = parts[0].padStart(2, '0');
-  const mins = (parts[1] || '00').padStart(2, '0');
+  const hours = parseInt(parts[0], 10);
+  if (isNaN(hours)) return "10:00";
   
-  return `${hours}:${mins}`;
+  const hStr = hours.toString().padStart(2, '0');
+  const mStr = (parts[1] || '00').padStart(2, '0');
+  
+  return `${hStr}:${mStr.slice(0, 2)}`;
 };
 
 export const generateWhatsAppLink = (

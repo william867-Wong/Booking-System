@@ -73,8 +73,14 @@ const App: React.FC = () => {
           const currentCustomers = [...customers];
           
           const mappedAppointments: Appointment[] = data.appointments.map((sheetItem: any) => {
-            // Normalize Name
-            const name = (sheetItem.customerName || sheetItem.Customer || 'Unknown').trim();
+            // Fuzzy Column Mapping
+            const name = (
+              sheetItem.customerName || 
+              sheetItem.Customer || 
+              sheetItem.Name || 
+              sheetItem['Customer Name'] || 
+              'Unknown'
+            ).toString().trim();
             
             // 1. Find or create customer
             let customer = currentCustomers.find(c => 
@@ -85,17 +91,17 @@ const App: React.FC = () => {
               customer = {
                 id: `c_${Math.random().toString(36).substr(2, 5)}`,
                 name: name,
-                phone: sheetItem.customerPhone || sheetItem.Phone || '+60122352488'
+                phone: sheetItem.customerPhone || sheetItem.Phone || sheetItem['Phone Number'] || '+60122352488'
               };
               currentCustomers.push(customer);
             }
 
             // Normalize Date - prevent timezone offset issues
             let dateStr = new Date().toISOString().split('T')[0];
-            if (sheetItem.date) {
-              const d = new Date(sheetItem.date);
+            const rawDate = sheetItem.date || sheetItem.Date || sheetItem.AppointmentDate;
+            if (rawDate) {
+              const d = new Date(rawDate);
               if (!isNaN(d.getTime())) {
-                // If it's a valid date, extract YYYY-MM-DD regardless of TZ
                 const year = d.getFullYear();
                 const month = (d.getMonth() + 1).toString().padStart(2, '0');
                 const day = d.getDate().toString().padStart(2, '0');
@@ -104,17 +110,19 @@ const App: React.FC = () => {
             }
 
             // Normalize Time
-            const rawTime = sheetItem.time || sheetItem.Time || '10:00';
+            const rawTime = sheetItem.time || sheetItem.Time || sheetItem.Slot || '10:00';
             const normalizedTime = normalizeTime(rawTime);
 
             // 2. Find service
+            const serviceName = (sheetItem.serviceName || sheetItem.Service || sheetItem.Treatment || '').toString().toLowerCase().trim();
             const service = services.find(s => 
-              s.name.toLowerCase() === (sheetItem.serviceName || sheetItem.Service || '').toLowerCase().trim()
+              s.name.toLowerCase() === serviceName
             ) || services[0];
 
             // 3. Find staff
+            const staffName = (sheetItem.staffName || sheetItem.Staff || sheetItem.Stylist || sheetItem.Therapist || '').toString().toLowerCase().trim();
             const stylist = staff.find(st => 
-              st.name.toLowerCase() === (sheetItem.staffName || sheetItem.Staff || '').toLowerCase().trim()
+              st.name.toLowerCase() === staffName
             ) || staff[0];
 
             return {
@@ -175,6 +183,7 @@ const App: React.FC = () => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
+      setLastSynced(new Date().toLocaleTimeString());
     } catch (error) {
       console.error('Post-sync failed:', error);
     }
