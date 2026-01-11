@@ -1,0 +1,48 @@
+
+import { Appointment, Customer, Service, Staff, MessageTemplate } from '../types';
+import { SALON_INFO } from '../constants';
+
+export const formatCurrency = (amount: number) => {
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+  }).format(amount);
+};
+
+export const generateWhatsAppLink = (
+  phone: string,
+  template: string,
+  data: {
+    customer: Customer;
+    service: Service;
+    staff: Staff;
+    appointment: Appointment;
+  }
+) => {
+  let message = template
+    .replace(/{customer_name}/g, data.customer.name)
+    .replace(/{service_name}/g, data.service.name)
+    .replace(/{appointment_date}/g, new Date(data.appointment.date).toLocaleDateString())
+    .replace(/{appointment_time}/g, data.appointment.time)
+    .replace(/{stylist_name}/g, data.staff.name)
+    .replace(/{salon_name}/g, SALON_INFO.name)
+    .replace(/{salon_address}/g, SALON_INFO.address)
+    .replace(/{duration}/g, `${data.service.duration} mins`)
+    .replace(/{price}/g, formatCurrency(data.service.price));
+
+  const encodedMessage = encodeURIComponent(message);
+  const cleanPhone = phone.replace(/\D/g, '');
+  
+  return `https://wa.me/${cleanPhone}?text=${encodedMessage}`;
+};
+
+export const getStatusColor = (status: string) => {
+  switch (status) {
+    case 'confirmed': return 'bg-emerald-100 text-emerald-700 border-emerald-200';
+    case 'pending': return 'bg-amber-100 text-amber-700 border-amber-200';
+    case 'cancelled': return 'bg-rose-100 text-rose-700 border-rose-200';
+    case 'completed': return 'bg-blue-100 text-blue-700 border-blue-200';
+    case 'reminder_sent': return 'bg-purple-100 text-purple-700 border-purple-200';
+    default: return 'bg-slate-100 text-slate-700 border-slate-200';
+  }
+};
