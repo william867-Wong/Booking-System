@@ -1,7 +1,7 @@
 
 import React, { useState } from 'react';
-import { Appointment, Customer, Service, Staff, AppointmentStatus } from '../types';
-import { getStatusColor, formatCurrency } from '../utils/format';
+import { Appointment, Customer, Service, Staff, AppointmentStatus } from '../types.ts';
+import { getStatusColor, formatCurrency } from '../utils/format.ts';
 import { Search, Filter, MoreVertical, Edit3, Trash2, Calendar, User } from 'lucide-react';
 
 interface AppointmentsProps {

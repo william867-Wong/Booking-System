@@ -20,19 +20,19 @@ import {
   Staff, 
   MessageTemplate, 
   AppointmentStatus 
-} from './types';
+} from './types.ts';
 import { 
   INITIAL_SERVICES, 
   INITIAL_STAFF, 
   DEFAULT_TEMPLATES,
   INITIAL_CUSTOMERS,
   WEBHOOK_URL
-} from './constants';
-import Dashboard from './views/Dashboard';
-import Appointments from './views/Appointments';
-import Customers from './views/Customers';
-import SettingsView from './views/Settings';
-import AppointmentModal from './components/AppointmentModal';
+} from './constants.ts';
+import Dashboard from './views/Dashboard.tsx';
+import Appointments from './views/Appointments.tsx';
+import Customers from './views/Customers.tsx';
+import SettingsView from './views/Settings.tsx';
+import AppointmentModal from './components/AppointmentModal.tsx';
 
 const App: React.FC = () => {
   const [activeView, setActiveView] = useState<View>('dashboard');
@@ -44,7 +44,6 @@ const App: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedAppointment, setSelectedAppointment] = useState<Appointment | undefined>();
 
-  // Load from local storage on mount
   useEffect(() => {
     const savedApps = localStorage.getItem('glambook_appointments');
     const savedCusts = localStorage.getItem('glambook_customers');
@@ -52,7 +51,6 @@ const App: React.FC = () => {
     if (savedCusts) setCustomers(JSON.parse(savedCusts));
   }, []);
 
-  // Save to local storage on change
   useEffect(() => {
     localStorage.setItem('glambook_appointments', JSON.stringify(appointments));
     localStorage.setItem('glambook_customers', JSON.stringify(customers));
@@ -79,17 +77,14 @@ const App: React.FC = () => {
     };
 
     try {
-      // Using 'no-cors' mode is common for Google Apps Script redirects if the script doesn't handle CORS perfectly
-      // but standard POST with JSON is generally preferred if supported.
       await fetch(WEBHOOK_URL, {
         method: 'POST',
-        mode: 'no-cors', // Helps bypass CORS issues with Google Script redirects
+        mode: 'no-cors',
         headers: {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify(payload),
       });
-      console.log('Successfully synced to Google Sheets');
     } catch (error) {
       console.error('Failed to sync with Google Sheets:', error);
     }
@@ -160,7 +155,6 @@ const App: React.FC = () => {
 
   return (
     <div className="min-h-screen pb-20 md:pb-0 md:pl-64">
-      {/* Sidebar - Desktop */}
       <aside className="hidden md:flex flex-col fixed left-0 top-0 bottom-0 w-64 bg-white border-r border-slate-200 z-30">
         <div className="p-6">
           <div className="flex items-center gap-2 mb-8">
@@ -212,12 +206,10 @@ const App: React.FC = () => {
         </div>
       </aside>
 
-      {/* Main Content Area */}
       <main className="p-4 md:p-8 max-w-6xl mx-auto">
         {renderView()}
       </main>
 
-      {/* Bottom Nav - Mobile */}
       <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 flex justify-around p-3 z-40">
         <MobileNavItem active={activeView === 'dashboard'} icon={<LayoutDashboard size={24} />} onClick={() => setActiveView('dashboard')} />
         <MobileNavItem active={activeView === 'appointments'} icon={<Calendar size={24} />} onClick={() => setActiveView('appointments')} />
@@ -234,7 +226,6 @@ const App: React.FC = () => {
         <MobileNavItem active={activeView === 'settings'} icon={<Settings size={24} />} onClick={() => setActiveView('settings')} />
       </nav>
 
-      {/* Appointment Modal */}
       {isModalOpen && (
         <AppointmentModal 
           appointment={selectedAppointment}

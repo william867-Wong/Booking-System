@@ -1,7 +1,6 @@
 
 import React, { useState } from 'react';
-import { Customer, Appointment } from '../types';
-// Add Users to the imported icons from lucide-react
+import { Customer, Appointment } from '../types.ts';
 import { Search, Phone, Mail, History, Calendar, Users } from 'lucide-react';
 
 interface CustomersProps {

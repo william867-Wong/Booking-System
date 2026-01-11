@@ -1,9 +1,9 @@
 
 import React from 'react';
-import { Appointment, Customer, Service, Staff, AppointmentStatus } from '../types';
-import { formatCurrency, getStatusColor, generateWhatsAppLink } from '../utils/format';
+import { Appointment, Customer, Service, Staff, AppointmentStatus } from '../types.ts';
+import { formatCurrency, getStatusColor, generateWhatsAppLink } from '../utils/format.ts';
 import { MessageCircle, Clock, Calendar as CalendarIcon, CheckCircle2, AlertCircle } from 'lucide-react';
-import { DEFAULT_TEMPLATES } from '../constants';
+import { DEFAULT_TEMPLATES } from '../constants.ts';
 
 interface DashboardProps {
   appointments: Appointment[];
@@ -37,7 +37,6 @@ const Dashboard: React.FC<DashboardProps> = ({ appointments, customers, services
         </div>
       </header>
 
-      {/* Stats Cards */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         <StatCard label="Appointments" value={stats.total} icon={<CalendarIcon className="text-rose-500" />} />
         <StatCard label="Confirmed" value={stats.confirmed} icon={<CheckCircle2 className="text-emerald-500" />} />
@@ -45,7 +44,6 @@ const Dashboard: React.FC<DashboardProps> = ({ appointments, customers, services
         <StatCard label="Est. Revenue" value={formatCurrency(stats.revenue)} icon={<Clock className="text-blue-500" />} />
       </div>
 
-      {/* Today's Timeline */}
       <section className="bg-white rounded-3xl p-6 shadow-sm border border-slate-100">
         <div className="flex items-center justify-between mb-6">
           <h2 className="text-xl font-bold text-slate-800">Today's Schedule</h2>

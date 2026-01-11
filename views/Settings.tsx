@@ -1,8 +1,8 @@
 
 import React from 'react';
-import { Service, Staff, MessageTemplate } from '../types';
+import { Service, Staff, MessageTemplate } from '../types.ts';
 import { Settings as SettingsIcon, Scissors, Users, MessageSquare, Info, Plus } from 'lucide-react';
-import { SALON_INFO, INITIAL_SERVICES, INITIAL_STAFF } from '../constants';
+import { SALON_INFO, INITIAL_SERVICES, INITIAL_STAFF } from '../constants.ts';
 
 interface SettingsProps {
   services: Service[];
@@ -18,7 +18,6 @@ const SettingsView: React.FC<SettingsProps> = ({ services, staff, templates }) =
         <p className="text-slate-500 mt-1">Manage your salon profile and configurations.</p>
       </header>
 
-      {/* Salon Info */}
       <section className="bg-white rounded-3xl p-6 shadow-sm border border-slate-100">
         <div className="flex items-center gap-2 mb-6 text-rose-600">
           <Info size={20} />
@@ -41,7 +40,6 @@ const SettingsView: React.FC<SettingsProps> = ({ services, staff, templates }) =
       </section>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        {/* Services List */}
         <section className="bg-white rounded-3xl p-6 shadow-sm border border-slate-100">
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-2 text-rose-600">
@@ -65,7 +63,6 @@ const SettingsView: React.FC<SettingsProps> = ({ services, staff, templates }) =
           </div>
         </section>
 
-        {/* Staff List */}
         <section className="bg-white rounded-3xl p-6 shadow-sm border border-slate-100">
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-2 text-rose-600">
@@ -92,7 +89,6 @@ const SettingsView: React.FC<SettingsProps> = ({ services, staff, templates }) =
         </section>
       </div>
 
-      {/* Message Templates */}
       <section className="bg-white rounded-3xl p-6 shadow-sm border border-slate-100">
         <div className="flex items-center gap-2 mb-6 text-emerald-600">
           <MessageSquare size={20} />
@@ -110,10 +106,6 @@ const SettingsView: React.FC<SettingsProps> = ({ services, staff, templates }) =
               <pre className="text-sm text-slate-600 font-sans whitespace-pre-wrap leading-relaxed bg-white p-4 rounded-2xl border border-slate-100">
                 {t.content}
               </pre>
-              <div className="flex gap-2 mt-4">
-                <button className="text-xs font-bold text-slate-400 hover:text-rose-500 transition-colors">Edit Template</button>
-                <button className="text-xs font-bold text-slate-400 hover:text-emerald-500 transition-colors">Restore Default</button>
-              </div>
             </div>
           ))}
         </div>

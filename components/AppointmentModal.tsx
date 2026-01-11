@@ -1,9 +1,9 @@
 
 import React, { useState, useEffect } from 'react';
 import { X, UserPlus, MessageCircle, ArrowRight } from 'lucide-react';
-import { Appointment, Customer, Service, Staff, MessageTemplate, AppointmentStatus } from '../types';
-import { generateWhatsAppLink } from '../utils/format';
-import { SALON_INFO } from '../constants';
+import { Appointment, Customer, Service, Staff, MessageTemplate, AppointmentStatus } from '../types.ts';
+import { generateWhatsAppLink } from '../utils/format.ts';
+import { SALON_INFO } from '../constants.ts';
 
 interface AppointmentModalProps {
   appointment?: Appointment;
@@ -102,7 +102,6 @@ const AppointmentModal: React.FC<AppointmentModalProps> = ({
         </div>
 
         <form onSubmit={handleSubmit} className="p-6 space-y-4 max-h-[80vh] overflow-y-auto">
-          {/* Customer Selection */}
           <div className="space-y-2">
             <div className="flex justify-between items-center">
               <label className="text-sm font-semibold text-slate-600">Customer</label>
@@ -238,7 +237,6 @@ const AppointmentModal: React.FC<AppointmentModalProps> = ({
             />
           </div>
 
-          {/* Action Buttons */}
           <div className="flex flex-col gap-3 pt-4">
             {selectedCustomer && (
               <a 
