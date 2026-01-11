@@ -18,7 +18,12 @@ export const INITIAL_STAFF: Staff[] = [
 ];
 
 export const INITIAL_CUSTOMERS: Customer[] = [
-  { id: 'c1', name: 'Sample Customer', phone: '+60122352488' }
+  { id: 'c1', name: 'Sample Customer', phone: '+60122352488' },
+  { id: 'c2', name: 'Alice Johnson', phone: '+60122352488' },
+  { id: 'c3', name: 'Michael Smith', phone: '+60122352488' },
+  { id: 'c4', name: 'Sophia Martinez', phone: '+60122352488' },
+  { id: 'c5', name: 'David Brown', phone: '+60122352488' },
+  { id: 'c6', name: 'Emma Wilson', phone: '+60122352488' }
 ];
 
 export const DEFAULT_TEMPLATES: MessageTemplate[] = [
@@ -63,3 +68,4 @@ export const SALON_INFO = {
 };
 
 export const WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycby5jslcEGp8Vp7Nb_u2mXfjjMMggKluNNx_WnFLoshgTN8i_c5gix-4TFhmemTGBrnqEg/exec';
+export const SPREADSHEET_URL = 'https://docs.google.com/spreadsheets/d/1x5T6q9HQ0msES6ma2ukwauLv1AdhzjQpEswvCvd1B38/edit?gid=0#gid=0';

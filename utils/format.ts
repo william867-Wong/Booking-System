@@ -9,6 +9,36 @@ export const formatCurrency = (amount: number) => {
   }).format(amount);
 };
 
+/**
+ * Normalizes a time string to HH:mm format (e.g., "10 AM", "10:00:00", "10" -> "10:00")
+ */
+export const normalizeTime = (timeStr: string): string => {
+  if (!timeStr) return "10:00";
+  
+  // Clean string
+  const clean = timeStr.toString().trim().toLowerCase();
+  
+  // Handle AM/PM
+  if (clean.includes('am') || clean.includes('pm')) {
+    const isPm = clean.includes('pm');
+    const parts = clean.replace(/[ap]m/g, '').trim().split(':');
+    let hours = parseInt(parts[0], 10);
+    const mins = parts[1] || '00';
+    
+    if (isPm && hours < 12) hours += 12;
+    if (!isPm && hours === 12) hours = 0;
+    
+    return `${hours.toString().padStart(2, '0')}:${mins.padStart(2, '0')}`;
+  }
+  
+  // Handle "HH:mm:ss" or "HH:mm"
+  const parts = clean.split(':');
+  const hours = parts[0].padStart(2, '0');
+  const mins = (parts[1] || '00').padStart(2, '0');
+  
+  return `${hours}:${mins}`;
+};
+
 export const generateWhatsAppLink = (
   phone: string,
   template: string,

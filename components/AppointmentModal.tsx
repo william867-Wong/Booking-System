@@ -16,6 +16,11 @@ interface AppointmentModalProps {
   templates: MessageTemplate[];
 }
 
+const TIME_SLOTS = [
+  "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", 
+  "16:00", "17:00", "18:00", "19:00", "20:00", "21:00"
+];
+
 const AppointmentModal: React.FC<AppointmentModalProps> = ({
   appointment,
   onClose,
@@ -30,7 +35,7 @@ const AppointmentModal: React.FC<AppointmentModalProps> = ({
     appointment || {
       status: AppointmentStatus.PENDING,
       date: new Date().toISOString().split('T')[0],
-      time: '09:00',
+      time: '10:00',
       customerId: '',
       serviceId: services[0]?.id || '',
       staffId: staff[0]?.id || ''
@@ -39,7 +44,6 @@ const AppointmentModal: React.FC<AppointmentModalProps> = ({
 
   const [newCustomer, setNewCustomer] = useState({ name: '', phone: '' });
   const [isAddingCustomer, setIsAddingCustomer] = useState(false);
-  const [showWhatsAppPreview, setShowWhatsAppPreview] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -120,14 +124,14 @@ const AppointmentModal: React.FC<AppointmentModalProps> = ({
                 <input 
                   type="text" 
                   placeholder="Full Name"
-                  className="w-full px-4 py-2 rounded-lg border border-rose-100 focus:outline-none focus:ring-2 focus:ring-rose-500"
+                  className="w-full px-4 py-2 rounded-lg border border-rose-100 focus:outline-none focus:ring-2 focus:ring-rose-500 bg-white"
                   value={newCustomer.name}
                   onChange={e => setNewCustomer({ ...newCustomer, name: e.target.value })}
                 />
                 <input 
                   type="tel" 
                   placeholder="Phone Number (WhatsApp)"
-                  className="w-full px-4 py-2 rounded-lg border border-rose-100 focus:outline-none focus:ring-2 focus:ring-rose-500"
+                  className="w-full px-4 py-2 rounded-lg border border-rose-100 focus:outline-none focus:ring-2 focus:ring-rose-500 bg-white"
                   value={newCustomer.phone}
                   onChange={e => setNewCustomer({ ...newCustomer, phone: e.target.value })}
                 />
@@ -195,14 +199,17 @@ const AppointmentModal: React.FC<AppointmentModalProps> = ({
               />
             </div>
             <div className="space-y-1">
-              <label className="text-sm font-semibold text-slate-600">Time</label>
-              <input 
-                type="time" 
+              <label className="text-sm font-semibold text-slate-600">Time Slot</label>
+              <select 
                 className="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-rose-500 bg-white"
                 value={formData.time}
                 onChange={e => setFormData({ ...formData, time: e.target.value })}
                 required
-              />
+              >
+                {TIME_SLOTS.map(t => (
+                  <option key={t} value={t}>{t}</option>
+                ))}
+              </select>
             </div>
           </div>
 
