@@ -155,6 +155,13 @@ const App: React.FC = () => {
     fetchFromGoogleSheets();
   };
 
+  const handleLogoClick = () => {
+    setShowApp(false);
+    sessionStorage.removeItem('glambook_entered');
+    // Also reset active view for next entry
+    setActiveView('dashboard');
+  };
+
   const syncToGoogleSheets = useCallback(async (app: Appointment, operation: 'create' | 'update' | 'delete' = 'update') => {
     const customer = customers.find(c => c.id === app.customerId);
     const service = services.find(s => s.id === app.serviceId);
@@ -267,11 +274,11 @@ const App: React.FC = () => {
     <div className="min-h-screen pb-20 md:pb-0 md:pl-64 bg-slate-50/50">
       <aside className="hidden md:flex flex-col fixed left-0 top-0 bottom-0 w-64 bg-white border-r border-slate-200 z-30 shadow-sm">
         <div className="p-6">
-          <div className="flex items-center gap-2 mb-8 cursor-pointer" onClick={() => setActiveView('dashboard')}>
-            <div className="w-10 h-10 bg-rose-500 rounded-xl flex items-center justify-center text-white shadow-lg shadow-rose-100">
+          <div className="flex items-center gap-2 mb-8 cursor-pointer group" onClick={handleLogoClick}>
+            <div className="w-10 h-10 bg-rose-500 rounded-xl flex items-center justify-center text-white shadow-lg shadow-rose-100 group-hover:scale-110 transition-transform">
               <Scissors size={24} />
             </div>
-            <h1 className="text-xl font-bold tracking-tight text-rose-600">GlamBook</h1>
+            <h1 className="text-xl font-bold tracking-tight text-rose-600 group-hover:text-rose-700 transition-colors">GlamBook</h1>
           </div>
           
           <nav className="space-y-1">
